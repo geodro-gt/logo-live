@@ -3,11 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Logo Overlay</title>
   <style>
-    :root {
-      color-scheme: only light;
-    }
     * {
       margin: 0;
       padding: 0;
@@ -17,21 +13,37 @@
       width: 100%;
       height: 100%;
       background: transparent !important;
-      background-color: rgba(0, 0, 0, 0) !important;
       overflow: hidden;
       display: flex;
-      justify-content: center;
-      align-items: center;
+      /* Esquina donde se apoya el logo dentro del recuadro:
+         Superior derecha:   justify-content: flex-end;   align-items: flex-start;
+         Superior izquierda: justify-content: flex-start; align-items: flex-start;
+         Inferior derecha:   justify-content: flex-end;   align-items: flex-end;
+         Inferior izquierda: justify-content: flex-start; align-items: flex-end;
+      */
+      justify-content: flex-end;
+      align-items: flex-start;
     }
-    .logo {
-      width: 100vw;
-      height: 100vh;
+    #logo {
+      /* Tamaño por defecto: 50% del lado más corto del recuadro */
+      width: 50vmin;
+      height: 50vmin;
       object-fit: contain;
       display: block;
     }
   </style>
 </head>
 <body>
-  <img src="logo4.webp?v=4" alt="Logo" class="logo">
+  <img id="logo" src="logo4.webp?v=6" alt="Logo">
+
+  <script>
+    // Permite ajustar el tamaño al instante desde la URL en PRISM usando ?s=40
+    const s = parseFloat(new URLSearchParams(location.search).get('s'));
+    if (s > 0 && s <= 100) {
+      const img = document.getElementById('logo');
+      img.style.width = s + 'vmin';
+      img.style.height = s + 'vmin';
+    }
+  </script>
 </body>
 </html>
