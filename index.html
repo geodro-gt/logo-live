@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Logo Overlay</title>
   <style>
+    :root {
+      color-scheme: only light;
+    }
     * {
       margin: 0;
       padding: 0;
@@ -13,7 +16,8 @@
     html, body {
       width: 100%;
       height: 100%;
-      background: transparent;
+      background: transparent !important;
+      background-color: rgba(0, 0, 0, 0) !important;
       overflow: hidden;
       display: flex;
       justify-content: center;
@@ -28,14 +32,6 @@
   </style>
 </head>
 <body>
-  <!-- OPCIÓN A (Recomendada): WebP animado o GIF -->
-  <img src="logo.webp" alt="Logo" class="logo">
-
-  <!-- OPCIÓN B: Video WebM con canal alfa (solo Android).
-       Si prefieres usar video, borra la línea <img> de arriba y quita las marcas de comentario de abajo:
-  <video class="logo" autoplay loop muted playsinline>
-    <source src="logo.webm" type="video/webm">
-  </video>
-  -->
+  <img src="logo3.webp?v=3" alt="Logo" class="logo">
 </body>
 </html>
